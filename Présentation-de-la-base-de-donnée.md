@@ -61,14 +61,48 @@ Cette table stocke les informations des utilisateurs.
 
 Pour intéroger notre base de donnée, nous passons par des requêtes html.
 
-## Requêtes Achievements
+## Requêtes /Auth
 
-* Get : api/Achievements : renvoie la liste de tout les achievements dans la bd
-* Get : api/Achievements/{id} : renvoie l'achievement avec l'identifiant id
-* Put : api/Achievements/{id} : modifie l'achievement avec l'identifiant id
-* Post : api/Achievements : ajoute un achievement à la bd
-* Delete : api/Achievements/{id} : retire l'achievement de la bd
+### Post : /Auth/register
 
-## Requêtes Auth
+Cette requête permet de s'enregistrer sur notre api. Il est néscessaire d'envoyer un json contenant les clés suivantes : *email*, *username*, *password*.
 
-## ...
+### Post : /Auth/login
+
+Cette requête permet de se connecter, en mettant dans son corps le json contenant un *username* et un *password*. Cette requête retourne un jeton JWt.
+
+> [!NOTE]
+> Nous n'avons pas tout à fait réussi à utiliser le système d'autorisation dans un premier temps. Au lieu d'ajouter le jeton JWT dans le header de chaque requête, nous l'ajoutons donc au body.
+
+## Requêtes /FriendRequest
+
+### Post : /FriendRequest/Received
+
+Permet de récupérer la liste des demandes d'amis reçus par le joueur connecté sous la forme d'une liste des utilisateur qui lui ont envoyé une demande. Cette requête prend en corps le jeton JWT.
+
+### Post : /FriendRequest/Send
+
+Même fonctionnement que pour /Received mais avec toutes les requêtes d'amis que l'on a envoyé.
+
+### Post : /FriendRequest
+
+Ajoute une demande d'amis. Le corps doit contenir les attributs sender et receiver.
+
+### Delete : /FriendRequest/{sender}/{receiver}
+
+Retire une demande d'amis.
+
+## Requêtes /Friends
+
+### Post : /Friends/GetFriendsByUser
+
+Donne tout les amis du joueur connecté. Il faut passer le token JWT dans le corps de la requête.
+
+### Post : /Friends
+
+Ajoute un doublon amis dans la base de donnée. Il faut ajouter dans le corps de la fonction les attributs user1 et user2 qui sont les clés des deux joueurs.
+
+### Delete : /Friends/{user1}/{user2}
+
+Retire de la BD le couple d'amis user1-user2.
+
