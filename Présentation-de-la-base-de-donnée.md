@@ -131,6 +131,33 @@ Cette requête a pour but de renvoyer le serveur optimal pour le joueur en fonct
 
 ### Patch : /ServerCaching/update/{key}
 
+Cette requête permet de modifier une valeur dans le *Redis*, avec par exemple le nombre de joueur présent dans le serveur ou le rang du serveur (lorsqu'un joueur arrive dans le serveur, le rang moyen change).
+
+## Requêtes /UserAchievements
+
+### Post : /UserAchievements/GetAchievementsByUser
+
+Cette requête renvoie tout les achievements du joueur connecté. La requête doit contenir dans le corps le token JWT.
+
+### Post : /UserAchievements/{achievementId}
+
+Cette requête ajoute au joueur connecté l'achievement correspondant à l'id précisé. La requête doit contenir le token JWT.
+
+## Requêtes /Users
+
+La table user contient des information sensible, c'est pourquoi les requêtes /Users ne renvoie que les informations suivantes : id, username, rank.
+
+### Post : /Users/JWT
+
+Cette requête permet de récupérer les informations d'un joueur connecté. Le corps de la requête doit contenir le jeton JWT.
+
+### Post : /Users/Dead
+
+Cette requête incrémente le nombre de compteur de mort du joueur connecté. Le corps de la requête doit contenir le token JWT.
+
+### Post : /Users/Kill
+
+Le même fonctionnement que /Users/Dead mais pour le nombre de joueurs tués.
 
 
 
