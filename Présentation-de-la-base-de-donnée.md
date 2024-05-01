@@ -106,3 +106,31 @@ Ajoute un doublon amis dans la base de donnée. Il faut ajouter dans le corps de
 
 Retire de la BD le couple d'amis user1-user2.
 
+## Requêtes /ServerCaching
+
+Ces requêtes n'interroge pas seulement la base de donnée mais aussi *Redis* pour obtenir les serveurs.
+
+### Get : /ServerCaching/entries
+
+Cette requête renvoie tout les serveurs présent sur le *Redis* sous forme de dictionnaire.
+
+### Post : /ServerCaching
+
+Cette requête permet d'ajouter un serveur sur *Redis*. Le corps doit être de la forme ipServer, nbPlayer, avgRank étant respectivement string, int, string. Il est aussi à noter que avgRank doit correspondre à une valeur de rang présent dans la base de donnée.
+
+### Delete : /ServerCaching/{key}
+
+Cette requête retire un serveur avec la clé précisé du *Redis*.
+
+### Post : /ServerCaching/Matchmaking
+
+Cette requête a pour but de renvoyer le serveur optimal pour le joueur en fonction de son rang et de son ratio kill/death. Le corps de la requête doit contenir le token JWT.
+
+> [!NOTE]
+> Le matchmaking se fait de la manière suivante : chaque rang correspond à un certain score, le kill/death ratio fait fluctuer ce score. Lorsqu'un joueur cherche un serveur, il est dirigé vers celui avec un score le plus proche du sien.
+
+### Patch : /ServerCaching/update/{key}
+
+
+
+
